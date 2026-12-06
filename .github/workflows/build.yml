@@ -1,4 +1,4 @@
-name: Build Colin Wear OS APK (v2)
+name: Build Colin Watch Face APK
 
 on:
   push:
@@ -20,15 +20,30 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Grant Execute Permission to Gradlew
-      run: chmod +x gradlew || true
+    - name: Locate Project Root & Grant Permissions
+      run: |
+        echo "Searching for gradlew in repository..."
+        GRADLEW_FILE=$(find . -maxdepth 3 -name "gradlew" | head -n 1)
+        if [ -z "$GRADLEW_FILE" ]; then
+          echo "ERROR: gradlew not found in repository!"
+          ls -laR .
+          exit 1
+        fi
+        PROJECT_DIR=$(dirname "$GRADLEW_FILE")
+        echo "Found gradlew in: $PROJECT_DIR"
+        echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+        
+        # Clean any Windows CRLF endings and ensure executable
+        sed -i 's/\r$//' "$GRADLEW_FILE"
+        chmod +x "$GRADLEW_FILE"
 
-    - name: Build Debug APK
-      run: ./gradlew assembleDebug --no-daemon --stacktrace
+    - name: Build Debug APK with Gradle
+      run: |
+        cd "$PROJECT_DIR"
+        ./gradlew assembleDebug --no-daemon --stacktrace
 
-    - name: Upload Colin Debug APK Artifact
+    - name: Locate and Upload Colin APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: colin-kiosk-v2-debug-apk
-        path: app/build/outputs/apk/debug/app-debug.apk
-        retention-days: 14
+        name: colin-watchface-apk
+        path: "**/build/outputs/apk/debug/*.apk"

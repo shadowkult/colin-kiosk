@@ -50,8 +50,6 @@
             <intent-filter>
                 <action android:name="com.sprawl.colin.KICK" />
                 <action android:name="com.sprawl.colin.MESSAGE" />
-                <action android:name="com.sprawl.colin.CONFIG" />
-                <action android:name="com.sprawl.colin.MSG" />
             </intent-filter>
         </receiver>
 
