@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Wear OS Hardware Form Factor -->
     <uses-feature android:name="android.hardware.type.watch" />
@@ -43,13 +44,15 @@
 
         </activity>
 
-        <!-- Broadcast Receiver for External ADB / Automation Kicks & Messages -->
+        <!-- Broadcast Receiver for External ADB / Automation Kicks, Config & Messages -->
         <receiver
             android:name=".KickReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.sprawl.colin.KICK" />
                 <action android:name="com.sprawl.colin.MESSAGE" />
+                <action android:name="com.sprawl.colin.MSG" />
+                <action android:name="com.sprawl.colin.CONFIG" />
             </intent-filter>
         </receiver>
 
